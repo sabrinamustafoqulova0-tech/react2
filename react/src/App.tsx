@@ -1,10 +1,20 @@
-import React from 'react'
+import React, { createContext, useState } from 'react'
+import CardTodo from './CardTodo'
 
+
+export const Context=createContext(0)
 const App = () => {
+  const [count, setCount]=useState(0)
   return (
-    <div>
-      
-    </div>
+    <>
+    <Context value={count}>
+        <button className='p-2 border' onClick={()=>setCount((preve)=>preve+1)}>
+          Click
+        </button>
+
+        <CardTodo/>
+    </Context>
+    </>
   )
 }
 
