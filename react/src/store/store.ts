@@ -2,22 +2,26 @@ import { useState } from "react";
 import { create } from "zustand";
 import axios from "axios";
 
-const Api = "http://localhost:3001/data";
+const Api = "http://37.27.29.18:8001/api/to-dos";
 
-interface Todo {
+export interface IImage {
+  id: number;
+  imageName: string;
+}
+
+export interface Todo {
   id: number;
   name: string;
-  status: boolean;
-  job: string;
+  isCompleted: boolean;
+  description: string;
+  images: IImage[];
   editUser: (id: number, updatedUser: Omit<Todo, "id">) => Promise<void>;
 }
 
-interface TodoStore {
+export interface TodoStore {
   todos: Todo[];
   loading: boolean;
   error: string | null;
-
-  fetchTodos: () => Promise<void>;
 }
 
 export const useTodoStore = create<TodoStore>((set, get) => ({
@@ -25,14 +29,14 @@ export const useTodoStore = create<TodoStore>((set, get) => ({
   loading: false,
   error: null,
 
-  fetchTodos: async () => {
+  GetUser: async () => {
     set({ loading: true, error: null });
 
     try {
-      const res = await axios.get<Todo[]>(Api);
+      const { data } = await axios.get<Todo[]>(Api);
 
       set({
-        todos: res.data,
+        todos: data.data,
         loading: false,
       });
     } catch (err: any) {
@@ -45,7 +49,8 @@ export const useTodoStore = create<TodoStore>((set, get) => ({
 
   deletUser: async (id: number) => {
     try {
-      await axios.delete(`${Api}/${id}`);
+      await axios.delete(`${Api}?id=${id}`);
+      get().GetUser();
     } catch (error) {
       console.error(error);
     }
@@ -53,25 +58,18 @@ export const useTodoStore = create<TodoStore>((set, get) => ({
 
   addUser: async (newUser) => {
     try {
-      const res = await axios.post(Api, newUser);
-
-      set((state) => ({
-        todos: [...state.todos, res.data],
-      }));
+      await axios.post(Api, newUser);
+      get().GetUser();
     } catch (error) {
       console.error(error);
     }
-  },editUser: async (id: number, updatedUser: Omit<Todo, "id">) => {
-  try {
-    const res = await axios.put(`${Api}/${id}`, updatedUser);
-
-    set((state) => ({
-      todos: state.todos.map((e) =>
-        e.id === id ? res.data : e
-      ),
-    }));
-  } catch (error) {
-    console.error(error);
-  }
-},
+  },
+  editUser: async (id: number, editedUser: any) => {
+    try {
+      await axios.put(`${Api}?id=${id}`, editedUser);
+      get().GetUser();
+    } catch (error) {
+      console.error(error);
+    }
+  },
 }));
