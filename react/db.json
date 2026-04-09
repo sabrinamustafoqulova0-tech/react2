@@ -1,0 +1,52 @@
+{
+  "data": [
+    {
+      "id": "1",
+      "name": "Fotima",
+      "status": true,
+      "job": "Backend"
+    },
+    {
+      "name": "Madina1122",
+      "job": "Frontend",
+      "status": true,
+      "id": "3"
+    },
+    {
+      "id": "4",
+      "name": "Sabrina",
+      "status": false,
+      "job": "Frontend"
+    },
+    {
+      "id": "4",
+      "name": "Rayhona",
+      "status": false,
+      "job": "Backend"
+    },
+    {
+      "id": "3",
+      "name": "Zarina",
+      "status": true,
+      "job": "Frontend"
+    },
+    {
+      "id": "17b7",
+      "name": "апро",
+      "job": "вапро",
+      "status": true
+    },
+    {
+      "id": "98cc",
+      "name": "Fotima",
+      "job": "Backend",
+      "status": true
+    },
+    {
+      "id": "81a1",
+      "name": "sdfghj",
+      "job": " dfghjk",
+      "status": true
+    }
+  ]
+}
