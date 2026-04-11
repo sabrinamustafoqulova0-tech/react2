@@ -9,10 +9,10 @@ export interface Todo {
 
 interface TodoStore {
   todos: Todo[];
+  infoId:any
 }
 
-export const useTodoStore = create<TodoStore>(
-    (set) => ({
+export const useTodoStore = create<TodoStore>((set) => ({
   todos: [
     {
       id: 1,
@@ -27,6 +27,13 @@ export const useTodoStore = create<TodoStore>(
       status: true,
     },
   ],
+  filter: "all",
+  setFilter: (value) => set({ filter: value }),
+
+  search: "",
+  setSearch: (value) => set({ search: value }),
+
+  infoId: null,
 
   addUser: (newTodo) =>
     set((state) => ({
@@ -48,7 +55,12 @@ export const useTodoStore = create<TodoStore>(
   toggleStatus: (id) =>
     set((state) => ({
       todos: state.todos.map((todo) =>
-        todo.id === id ? { ...todo, status: !todo.status } : todo,
+        todo.id == id ? { ...todo, status: !todo.status } : todo,
       ),
+    })),
+
+  InfoUser: (id) =>
+    set((state) => ({
+      infoId: id,
     })),
 }));
