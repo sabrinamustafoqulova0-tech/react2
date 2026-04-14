@@ -5,9 +5,8 @@ const Layout = () => {
   return (
     <>
     <nav>
-      <Link to={""}></Link>
-      <Link to={""}></Link>
-      <Link to={""}></Link>
+      <Link to={"/"}>TodoCard</Link>
+      
     </nav>
     <div>
         <Outlet/>
