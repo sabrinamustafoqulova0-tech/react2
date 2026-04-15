@@ -4,10 +4,9 @@ import { Link, Outlet } from 'react-router-dom'
 const Layout = () => {
   return (
     <>
-    <nav>
-      <Link to={""}></Link>
-      <Link to={""}></Link>
-      <Link to={""}></Link>
+    <nav className='flex justify-center gap-[300px] p-2 text-2xl border-b-2'>
+      <Link to={"/"}>Home</Link>
+      <Link to={"/todo"}>Todo</Link>
     </nav>
     <div>
         <Outlet/>
