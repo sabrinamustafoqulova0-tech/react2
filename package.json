@@ -1,0 +1,9 @@
+{
+  "dependencies": {
+    "jotai": "^2.19.1",
+    "react-hook-form": "^7.74.0"
+  },
+  "devDependencies": {
+    "eslint": "^10.2.1"
+  }
+}
